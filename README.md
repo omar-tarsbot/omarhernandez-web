@@ -1,43 +1,71 @@
-# Astro Starter Kit: Minimal
+# omarhernandez-web
 
-```sh
-npm create astro@latest -- --template minimal
+Personal brand website and web agency landing page for Omar Hernandez.
+
+## Tech Stack
+
+- **Astro 5** — Static site generation
+- **React** — Interactive islands (client:load)
+- **Tailwind CSS v4** — Styling
+- **GSAP + ScrollTrigger** — Scroll animations
+- **Framer Motion** — Micro-interactions
+- **TypeScript** — Strict mode
+
+## Getting Started
+
+```bash
+# Install dependencies
+npm install
+
+# Start dev server
+npm run dev
+
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Project Structure
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```
+src/
+  components/    # React (.tsx) and Astro (.astro) components
+  layouts/       # Layout wrappers with SEO
+  pages/         # Route pages
+  styles/        # Global CSS with Tailwind v4
+public/          # Static assets
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Sections
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+1. Hero — Cinematic intro with GSAP clip-path reveals
+2. Value Proposition — Counter animations, asymmetric layout
+3. Services — Three pricing tiers (Bento layout)
+4. Process — 5-step timeline with staggered reveals
+5. Portfolio — Parallax tilt cards, masonry grid
+6. About — Split-screen personal section
+7. Side Projects — Glassmorphism backlink cards
+8. Contact — Form + WhatsApp/Email CTAs
+9. Footer — Minimal with social links
 
-Any static assets, like images, can be placed in the `public/` directory.
+## SEO
 
-## 🧞 Commands
+- Schema.org JSON-LD (Person + LocalBusiness)
+- Sitemap via @astrojs/sitemap
+- Open Graph + Twitter meta tags
+- Canonical URL configuration
 
-All commands are run from the root of the project, from a terminal:
+## Deployment
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Static output — deploy to any static host (Netlify, Vercel, Cloudflare Pages).
 
-## 👀 Want to learn more?
+```bash
+npm run build
+# Output in dist/
+```
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## License
+
+All rights reserved. Omar Hernandez 2026.

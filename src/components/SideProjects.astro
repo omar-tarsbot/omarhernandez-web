@@ -1,0 +1,88 @@
+---
+import { ArrowUpRight } from '@phosphor-icons/react';
+
+const projects = [
+  {
+    name: 'OpenKit.tools',
+    description: 'Herramientas gratuitas para desarrolladores',
+    url: 'https://openkit.tools',
+  },
+  {
+    name: 'DailyApp.space',
+    description: 'Astronomia diaria desde la NASA',
+    url: 'https://dailyapp.space',
+  },
+];
+---
+
+<section class="py-32 md:py-44 bg-surface">
+  <div class="max-w-[1400px] mx-auto px-6 md:px-12 lg:px-20">
+    <p class="side-label text-muted text-sm uppercase tracking-[0.15em] mb-8">
+      Tambien construido por Omar
+    </p>
+
+    <div class="side-grid grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl">
+      {projects.map((project) => (
+        <a
+          href={project.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="side-card group relative rounded-[1.5rem] p-8 border border-border bg-white/50 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] hover:border-accent/30 transition-all duration-300"
+        >
+          <div class="flex items-start justify-between mb-4">
+            <h3 class="font-[family-name:var(--font-display)] text-xl md:text-2xl tracking-tight text-offblack">
+              {project.name}
+            </h3>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 256 256"
+              class="text-muted group-hover:text-accent transition-colors duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transform transition-transform"
+            >
+              <path fill="currentColor" d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z" />
+            </svg>
+          </div>
+          <p class="text-muted text-base leading-relaxed">
+            {project.description}
+          </p>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  async function initSideProjectsAnimations() {
+    const { gsap } = await import('gsap');
+    const { ScrollTrigger } = await import('gsap/ScrollTrigger');
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.fromTo(
+      '.side-label',
+      { y: 20, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.6,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: '.side-label', start: 'top 85%' },
+      }
+    );
+
+    gsap.fromTo(
+      '.side-card',
+      { y: 30, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.7,
+        ease: 'power3.out',
+        stagger: 0.15,
+        scrollTrigger: { trigger: '.side-grid', start: 'top 85%' },
+      }
+    );
+  }
+
+  initSideProjectsAnimations();
+</script>
