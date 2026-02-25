@@ -1,6 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav';
 import Hero from '../components/Hero';
+import LogoStrip from '../components/LogoStrip.astro';
 import ValueProposition from '../components/ValueProposition';
 import Services from '../components/Services';
 import Process from '../components/Process.astro';
@@ -12,10 +14,12 @@ import Footer from '../components/Footer.astro';
 ---
 
 <Layout>
+  <Nav client:load />
   <main>
     <Hero client:load />
-    <ValueProposition client:load />
+    <LogoStrip />
     <Services client:load />
+    <ValueProposition client:load />
     <Process />
     <Portfolio client:load />
     <About />

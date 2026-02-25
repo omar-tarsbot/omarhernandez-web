@@ -1,0 +1,23 @@
+---
+const clients = [
+  'Restaurante La Madruga',
+  'Clinica Costera',
+  'Peluqueria Renata',
+  'Taller Vidal',
+];
+---
+
+<section class="py-16 bg-black border-y border-white/5">
+  <div class="max-w-[1400px] mx-auto px-6 md:px-12 lg:px-20">
+    <p class="text-white/20 text-sm uppercase tracking-[0.2em] text-center mb-10">
+      Ya confian en mi
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-x-12 gap-y-4">
+      {clients.map((client) => (
+        <span class="font-[family-name:var(--font-display)] text-white/20 text-lg md:text-xl tracking-tight">
+          {client}
+        </span>
+      ))}
+    </div>
+  </div>
+</section>

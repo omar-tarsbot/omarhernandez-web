@@ -1,44 +1,42 @@
 ---
 ---
 
-<section class="py-32 md:py-44 bg-surface" id="sobre-mi">
+<section class="py-32 md:py-44 bg-black" id="sobre-mi">
   <div class="max-w-[1400px] mx-auto px-6 md:px-12 lg:px-20">
-    <div class="about-content grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-20 items-center">
-      <!-- Photo -->
-      <div class="about-photo relative">
-        <div class="aspect-[3/4] rounded-[2rem] overflow-hidden">
-          <img
-            src="https://picsum.photos/seed/omarabout/600/800"
-            alt="Omar Hernandez, disenador web en Valencia"
-            width={600}
-            height={800}
-            loading="lazy"
-            class="w-full h-full object-cover"
-          />
-        </div>
-        <!-- Accent element -->
-        <div class="absolute -bottom-4 -right-4 md:-bottom-6 md:-right-6 bg-accent text-white px-5 py-2.5 rounded-xl text-sm font-medium">
-          Valencia, Espana
+    <div class="about-content grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-20 items-center">
+      <!-- Decorative purple gradient card -->
+      <div class="about-visual relative">
+        <div
+          class="relative rounded-[1.25rem] overflow-hidden bg-gradient-to-br from-purple via-purple-soft to-black p-10 aspect-[3/4]"
+          style="box-shadow: 0 0 60px 20px rgba(107,47,255,0.25);"
+        >
+          <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+          <div class="relative h-full flex flex-col justify-end">
+            <p class="text-white/40 text-xs uppercase tracking-[0.2em] mb-3">Valencia, Espana</p>
+            <p class="font-[family-name:var(--font-display)] text-2xl text-white tracking-tight leading-tight">
+              Desarrollador web<br />con +5 anos de experiencia
+            </p>
+          </div>
         </div>
       </div>
 
       <!-- Text -->
       <div class="about-text space-y-6">
-        <h2 class="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-6xl tracking-tighter leading-none text-offblack">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-pink-soft/30 text-pink-soft text-sm font-medium mb-4">
           Sobre mi
+        </div>
+        <h2 class="font-[family-name:var(--font-display)] text-3xl md:text-5xl lg:text-6xl tracking-tighter leading-[1.1] text-white">
+          5+ anos construyendo webs. Ahora para <span class="italic-accent">Valencia.</span>
         </h2>
-        <div class="space-y-5 text-muted text-lg leading-relaxed max-w-[55ch]">
+        <div class="space-y-5 text-white/40 text-lg leading-relaxed max-w-[55ch]">
           <p>
-            Soy Omar Hernandez, desarrollador web de Valencia con +5 anos de experiencia.
-            He trabajado para startups, empresas internacionales, y ahora quiero ayudar
-            a los negocios de mi ciudad a tener la presencia online que merecen.
+            Soy Omar Hernandez, desarrollador web con experiencia en startups y empresas
+            internacionales. Ahora quiero ayudar a los negocios de mi ciudad a tener la
+            presencia online que merecen.
           </p>
           <p>
             Creo que cada negocio local merece una web que compita con las grandes marcas.
             No necesitas gastar miles de euros para tener algo profesional, rapido y bonito.
-          </p>
-          <p>
-            Mi objetivo es simple: que tu web venda por ti, 24 horas al dia, 7 dias a la semana.
           </p>
         </div>
       </div>
@@ -52,30 +50,15 @@
     const { ScrollTrigger } = await import('gsap/ScrollTrigger');
     gsap.registerPlugin(ScrollTrigger);
 
-    gsap.fromTo(
-      '.about-photo',
-      { x: -40, opacity: 0 },
-      {
-        x: 0,
-        opacity: 1,
-        duration: 1,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: '.about-content', start: 'top 80%' },
-      }
-    );
+    gsap.fromTo('.about-visual', { x: -40, opacity: 0 }, {
+      x: 0, opacity: 1, duration: 1, ease: 'power3.out',
+      scrollTrigger: { trigger: '.about-content', start: 'top 80%' },
+    });
 
-    gsap.fromTo(
-      '.about-text',
-      { x: 40, opacity: 0 },
-      {
-        x: 0,
-        opacity: 1,
-        duration: 1,
-        ease: 'power3.out',
-        delay: 0.2,
-        scrollTrigger: { trigger: '.about-content', start: 'top 80%' },
-      }
-    );
+    gsap.fromTo('.about-text', { x: 40, opacity: 0 }, {
+      x: 0, opacity: 1, duration: 1, ease: 'power3.out', delay: 0.2,
+      scrollTrigger: { trigger: '.about-content', start: 'top 80%' },
+    });
   }
 
   initAboutAnimations();
